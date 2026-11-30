@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { createLedger, signedOpeningBalance } from "./ledger.js";
-import { ZERO, paise } from "./money.js";
+import { createLedger } from "../index.js";
+import { ZERO, paise } from "../index.js";
 
 describe("createLedger", () => {
   test("creates a frozen ledger with a trimmed name and zero Dr defaults", () => {
@@ -24,17 +24,5 @@ describe("createLedger", () => {
     expect(() => createLedger({ name: "X", group: "Cash-in-hand", openingBalance: paise(-1) })).toThrow(
       /opening balance -1/,
     );
-  });
-});
-
-describe("signedOpeningBalance", () => {
-  test("is positive for a debit opening balance", () => {
-    const ledger = createLedger({ name: "Cash", group: "Cash-in-hand", openingBalance: paise(500), openingSide: "Dr" });
-    expect(signedOpeningBalance(ledger)).toBe(500);
-  });
-
-  test("is negative for a credit opening balance", () => {
-    const ledger = createLedger({ name: "Capital", group: "Capital Account", openingBalance: paise(500), openingSide: "Cr" });
-    expect(signedOpeningBalance(ledger)).toBe(-500);
   });
 });

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
-import { addLedger, emptyBook, postVoucher, type Book } from "./book.js";
-import { createLedger } from "./ledger.js";
-import { add, multiplyRate, paise, parseAmount, rupees, subtract } from "./money.js";
-import { trialBalance } from "./trial-balance.js";
-import { createVoucher } from "./voucher.js";
+import { addLedger, emptyBook, postVoucher, type Book } from "../index.js";
+import { createLedger } from "../index.js";
+import { add, multiplyRate, paise, parseAmount, rupees, subtract } from "../index.js";
+import { trialBalance } from "../index.js";
+import { createVoucher } from "../index.js";
 
 function bookWithLedgers(): Book {
   const ledgers = [

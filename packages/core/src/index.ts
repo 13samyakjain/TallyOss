@@ -1,7 +1,18 @@
-/** Public API of @tallyoss/core. */
+/**
+ * Public API of @tallyoss/core.
+ *
+ * Each domain concept is a directory with its own barrel; this file only
+ * re-exports them, so nothing here needs to change when a module is split
+ * further internally.
+ */
 
-export type { Money } from "./money.js";
+export type { Side } from "./side.js";
+export { flipSide, isDebitSide, isSide } from "./side.js";
+
+export type { Money } from "./money/index.js";
 export {
+  FRACTION_DIGITS,
+  PAISE_PER_RUPEE,
   ZERO,
   abs,
   add,
@@ -16,19 +27,27 @@ export {
   rupees,
   subtract,
   sum,
-} from "./money.js";
+} from "./money/index.js";
 
-export type { AccountGroup, AccountNature } from "./groups.js";
-export { PREDEFINED_GROUPS, ancestorsOf, findGroup, isDebitNature, natureOf } from "./groups.js";
+export type { AccountGroup, AccountNature } from "./groups/index.js";
+export {
+  PREDEFINED_GROUPS,
+  PRIMARY_GROUPS,
+  SUB_GROUPS,
+  ancestorsOf,
+  findGroup,
+  isDebitNature,
+  natureOf,
+} from "./groups/index.js";
 
-export type { Ledger, LedgerInput, Side } from "./ledger.js";
-export { createLedger, signedOpeningBalance } from "./ledger.js";
+export type { Ledger, LedgerInput } from "./ledger/index.js";
+export { createLedger, signedOpeningBalance } from "./ledger/index.js";
 
-export type { ReverseOptions, Voucher, VoucherEntry, VoucherInput, VoucherType } from "./voucher.js";
-export { createVoucher, reverse, totalCredits, totalDebits } from "./voucher.js";
+export type { ReverseOptions, Voucher, VoucherEntry, VoucherInput, VoucherType } from "./voucher/index.js";
+export { MIN_ENTRIES, VOUCHER_TYPES, createVoucher, reverse, totalCredits, totalDebits } from "./voucher/index.js";
 
-export type { Book } from "./book.js";
-export { addLedger, balanceOf, emptyBook, postVoucher } from "./book.js";
+export type { Book } from "./book/index.js";
+export { addLedger, balanceOf, emptyBook, postVoucher } from "./book/index.js";
 
-export type { TrialBalance, TrialBalanceRow } from "./trial-balance.js";
-export { trialBalance } from "./trial-balance.js";
+export type { TrialBalance, TrialBalanceRow } from "./trial-balance/index.js";
+export { trialBalance } from "./trial-balance/index.js";
