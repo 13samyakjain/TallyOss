@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose new functionality
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: Describe the bookkeeping or workflow problem, not the solution yet.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Which roadmap milestone does this belong to
+      description: See the roadmap in the README.
+      options:
+        - M1 - Ledger core
+        - M2 - Persistence
+        - M3 - Reports
+        - M4 - Desktop shell
+        - M5 - Inventory
+        - M6 - GST
+        - M7 - TDS/TCS and payroll
+        - Out of scope / needs discussion
+    validations:
+      required: true
+
+  - type: textarea
+    id: statutory
+    attributes:
+      label: Statutory or standards references
+      description: >
+        If this implements a legal or accounting requirement, link the authoritative source — the relevant
+        CGST/SGST rule, GSTN return schema, Income Tax Act section, or accounting standard.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
