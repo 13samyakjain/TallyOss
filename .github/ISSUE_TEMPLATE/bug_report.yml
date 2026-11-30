@@ -1,0 +1,66 @@
+name: Bug report
+description: Something behaves incorrectly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For accounting bugs, the exact amounts matter. Most incorrect-balance bugs are rounding or
+        ordering bugs that only reproduce with specific numbers, so please include them verbatim.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: A clear description of the incorrect behaviour.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+      description: If this is a statutory or accounting-correctness issue, cite the rule or standard.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact entries and amounts involved.
+      placeholder: |
+        1. Create ledger "Sundry Debtors / Acme Ltd"
+        2. Post a sales voucher for 1,234.56 with GST at 18%
+        3. Open Trial Balance
+        4. Debits total 1,456.78 but credits total 1,456.79
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Ledger core / double-entry
+        - Reports (Trial Balance, P&L, Balance Sheet)
+        - Inventory
+        - GST / statutory
+        - Persistence / company file
+        - User interface
+        - Build, CI, or tooling
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "v0.1.0, or commit b13232a"
+
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and runtime
+      placeholder: "Windows 11, Node 22.9.0"
